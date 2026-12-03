@@ -1,5 +1,6 @@
 // Links oficiais do SPB e da TED, conferidos em 13/10/2026 (páginas do STR, do SPB e de Comunicação eletrônica de dados do BCB;
-// SPB no site do Tesouro). As versões do catálogo batem com src/data/spb/fontes.json (teste em tests/unit/links.test.ts).
+// SPB no site do Tesouro). Manuais de Segurança do SFN atualizados para a v6.01 em 01/12/2026.
+// As versões do catálogo batem com src/data/spb/fontes.json (teste em tests/unit/links.test.ts).
 import type { GrupoLinks } from './links';
 
 const BCB = 'https://www.bcb.gov.br';
@@ -43,7 +44,8 @@ export const GRUPOS_SPB: GrupoLinks[] = [
     descricao: 'Por onde as mensagens trafegam e as regras de segurança.',
     links: [
       { titulo: 'Manual de Redes do SFN', descricao: 'A Rede do Sistema Financeiro Nacional (RSFN) e os provedores homologados.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual_de_Redes_do_SFN_Ver_9.4.pdf`, versao: '9.4', tipo: 'pdf' },
-      { titulo: 'Manual de Segurança do SFN, Volume I', descricao: 'Aspectos gerais de segurança: certificados, criptografia e assinatura das mensagens.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.I%20-%20v6_00.pdf`, versao: '6.00', tipo: 'pdf' },
+      { titulo: 'Manual de Segurança do SFN, Volume I', descricao: 'Aspectos gerais de segurança: certificados, criptografia e assinatura das mensagens.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.I%20-%20v6.01.pdf`, versao: '6.01', tipo: 'pdf' },
+      { titulo: 'Manual de Segurança do SFN, Volume II', descricao: 'Regras de segurança específicas do Pix (certificados, origem de acesso e revogação).', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.II%20-%20v6.01.pdf`, versao: '6.01', tipo: 'pdf' },
     ],
   },
   {
