@@ -8,14 +8,16 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 
 ### 🔗 [bacentools.web.app](https://bacentools.web.app)
 
+**Versão 0.2.0** (08/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
+
 [![CI](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml)
 [![Dados](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml)
 [![Licença](https://img.shields.io/badge/licença-Apache%202.0-0b4f9c)](LICENSE)
-![Testes](https://img.shields.io/badge/testes-239%20unit%20%2B%20146%20E2E-2e7d32)
+![Testes](https://img.shields.io/badge/testes-310%20unit%20%2B%20194%20E2E-2e7d32)
 ![Acessibilidade](https://img.shields.io/badge/axe-WCAG%202.2%20AA-0b4f9c)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
 
-![BacenTools: página inicial](docs/img/inicio.png)
+![BacenTools: página inicial, com o destaque do que muda no Pix em 2027](docs/img/inicio.webp)
 
 </div>
 
@@ -32,8 +34,11 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 | 🆔 | **[Decodificador de EndToEndId e UUID](https://bacentools.web.app/identificadores-pix/)** | Quem gerou um EndToEndId ou RtrId (nome da instituição pelo ISPB), quando (UTC e Brasília) e o que está fora do formato. Também lê UUID, inclusive a data do v7 | Catálogo do SPI 5.13.2 e RFC 9562 |
 | 🔗 | **[Links oficiais do Pix](https://bacentools.web.app/links-pix/)** | Regulamento, manuais (com a versão vigente), instruções normativas, catálogos, API Pix e API do DICT, agrupados por uso | Página "Normas sobre o Pix" do BCB |
 | 📅 | **[O que muda no Pix em 2027](https://bacentools.web.app/mudancas-pix/)** | As regras já publicadas e a data em que passam a valer (cobrança híbrida, crédito no Pix, UX 7.4, split tributário), com contagem de dias, e as mudanças recentes | Res. BCB 587, 597 e 603/2026 e manuais do Pix |
+| ✂️ | **[Split payment da Reforma Tributária](https://bacentools.web.app/split-payment/)** | Como a CBS e o IBS saem do pagamento entre empresas no Pix, na TED e no boleto: os dois modelos, a calculadora do valor segregado passo a passo (`R = mín((Vp ÷ Vt) × C ; C ; A)`, truncado no centavo) e o validador do bloco `<Tax>` da pacs.008 e da pain.013 | Manual de Operações do Split Payment 1.0.1 (RFB/CGIBS) e Catálogo do SPI 5.13.2 |
 | 🪪 | **[Gerador e validador de CNPJ alfanumérico](https://bacentools.web.app/cnpj-alfanumerico/)** | Gera CNPJs válidos para teste (alfanuméricos ou numéricos) e valida qualquer CNPJ, com o cálculo do DV passo a passo | IN RFB nº 2.229/2024 |
 | 💧 | **[Simulador de fichas do DICT](https://bacentools.web.app/simulador-dict/)** | O *token bucket* das consultas de chave Pix: 200, 400, 404, 429, reposição e devolução por pagamento | Especificação da API do DICT 2.13.0 |
+
+A página **[Novidades](https://bacentools.web.app/novidades/)** é o changelog do site, e o rodapé mostra a versão e o commit publicados.
 
 ### 🔁 SPB e TED
 
@@ -52,11 +57,16 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 <details>
 <summary>📸 Mais telas</summary>
 
-![Gerador de QR Code Pix](docs/img/gerador.png)
-![Decodificador de QR Code Pix](docs/img/decodificador.png)
-![Cenários e erros do Pix](docs/img/cenarios.png)
-![Bancos](docs/img/bancos.png)
-![Simulador do DICT](docs/img/simulador.png)
+![Split payment: calculadora do valor segregado e validador do bloco Tax](docs/img/split-payment.webp)
+![O que muda no Pix em 2027](docs/img/mudancas-pix.webp)
+![Gerador e validador de CNPJ alfanumérico](docs/img/cnpj-alfanumerico.webp)
+![Gerador de QR Code Pix](docs/img/gerador.webp)
+![Decodificador de QR Code Pix](docs/img/decodificador.webp)
+![Cenários e erros do Pix](docs/img/cenarios.webp)
+![Bancos](docs/img/bancos.webp)
+![Simulador do DICT](docs/img/simulador.webp)
+
+As imagens saem de `SCREENSHOT=1 npx playwright test zz-screenshots --project=desktop-chromium`, em WebP.
 
 </details>
 
@@ -70,7 +80,7 @@ Este projeto também é uma vitrine de QA. A pirâmide de testes é esta:
 
 | Camada | Ferramenta | O que cobre |
 |---|---|---|
-| **Regra de negócio** | Vitest | A regra do DICT como função pura: **tabela de decisão** (200, 404 e 429 × saldo do usuário × saldo do participante), **valor-limite** (0; 0,99; 1; 20; teto) e reposição por tempo. Também a busca sem acento e os formatos de ISPB e COMPE |
+| **Regra de negócio** | Vitest | A regra do DICT como função pura: **tabela de decisão** (200, 404 e 429 × saldo do usuário × saldo do participante), **valor-limite** (0; 0,99; 1; 20; teto) e reposição por tempo. Também a busca sem acento, os formatos de ISPB e COMPE, o DV do CNPJ alfanumérico e o valor segregado do split payment, calculado em centavos inteiros (BigInt) e truncado como manda o manual |
 | **Propriedades** | fast-check | Para *qualquer* sequência de 80 operações em 300 rodadas: nenhum balde fica negativo ou passa do teto, o 429 nunca cobra e as funções não alteram o estado recebido |
 | **Rastreabilidade** | Vitest | Todo código de erro exibido precisa ter fonte oficial do BCB e o local exato nela. Códigos fora de vigor (DS0H, DS24) não aparecem como vigentes. Os fluxos seguem a ordem do Manual de Fluxos (ACSP → ACCC → ACSC) |
 | **Contrato** | Vitest + zod + fixtures reais | Amostras gravadas da BrasilAPI e do BCB passam pelos validadores. Se a fonte mudar de formato, o teste quebra antes da tela |
@@ -97,6 +107,8 @@ Este projeto também é uma vitrine de QA. A pirâmide de testes é esta:
 | Área SPB (planejamento) | Eu ia anunciar o grupo Split (CBS/IBS) como novidade da versão 5.13 do catálogo, mas a comparação dos XSD mostrou que a TED é igual na 5.12; a Planilha de Alterações confirmou que o Split entrou na 5.12 | Script que compara as duas versões a cada atualização |
 | Mensagens e cenários | Um link para outra mensagem (`#PAG0108`) na mesma página não trocava o conteúdo; o mesmo valia nos cenários do Pix | E2E que navega pelo endereço na mesma página |
 | Testes | Um arquivo de teste com `require` e alias não carregava, e o resumo mostrava "205 passed" mesmo assim | Conferir também a linha "Test Files" |
+| O que muda em 2027 | O item do split payment dizia que os campos estavam só em versão candidata; a leitura do Catálogo do SPI 5.13.2 mostrou que estão em produção desde 28/06/2026 (versão 5.12.1) | Conferência com as planilhas do catálogo antes de construir a página |
+| Site | Ao abrir um menu ou um select, a página inteira andava alguns pixels para o lado (o MUI trava a rolagem e some a barra) | Medição com Playwright e E2E que confere a posição do conteúdo com o menu aberto |
 | Site | "1 instituições" | Revisão visual, depois virou teste da função `plural` |
 
 A avaliação que deu início a esse trabalho está em [docs/historico/](docs/historico/avaliacao-simulador-dict-2026-10.md).
@@ -113,6 +125,10 @@ src/
 ├── data/erros-pix.json     base de códigos levantada nos documentos oficiais do BCB
 └── lib/
     ├── domain/             regras puras, sem React: token bucket do DICT, busca, formatos
+    ├── split.ts            split payment: valor segregado e conferência do bloco Tax
+    ├── cnpj.ts             CNPJ alfanumérico: DV, gerador e validador
+    ├── mudancas.ts         o que muda no Pix (datas e fontes oficiais)
+    ├── novidades.ts        changelog do site (a versão do topo é a do package.json)
     ├── pix-erros/          catálogo validado (zod) e gerador de cenários
     └── sources/            BrasilAPI e BCB: validação e cópia diária de reserva
 public/data/                cópia diária de bancos e participantes (GitHub Action)
