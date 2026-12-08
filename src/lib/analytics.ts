@@ -126,6 +126,7 @@ export type EventName =
   | 'simulator_action' // operação no simulador do DICT
   | 'copy_ispb'
   | 'generate_brcode' // copiou ou baixou um QR Code do gerador
+  | 'generate_cnpj' // gerou CNPJs para teste
   | 'decode' // colou algo no decodificador de QR Code Pix ou de identificadores
   | 'file_download' // PDF de informe do BCB
   | 'generate_lead' // deixou contato (newsletter ou contratação)

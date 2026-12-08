@@ -22,6 +22,9 @@ const theme = createTheme({
     MuiPaper: { defaultProps: { variant: 'outlined' } },
     // botão não selecionado do ToggleButton vem com cinza claro demais (contraste < 4,5:1)
     MuiToggleButton: { styleOverrides: { root: { color: 'rgba(0, 0, 0, 0.72)', textTransform: 'none', fontWeight: 600 } } },
+    // Menus e selects (Menu e Select usam o Popover) não travam a rolagem: o trava-rolagem do MUI esconde a barra
+    // e põe padding no body, e a página inteira pulava alguns pixels para a esquerda a cada clique.
+    MuiPopover: { defaultProps: { disableScrollLock: true } },
   },
 });
 

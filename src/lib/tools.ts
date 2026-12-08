@@ -4,7 +4,7 @@ export interface Tool {
   title: string;
   short: string;
   description: string;
-  icon: 'bank' | 'pix' | 'docs' | 'bucket' | 'flow' | 'qr' | 'qrAdd' | 'id' | 'link' | 'ted';
+  icon: 'bank' | 'pix' | 'docs' | 'bucket' | 'flow' | 'qr' | 'qrAdd' | 'id' | 'link' | 'ted' | 'calendar' | 'cnpj' | 'split';
   source: string;
   /** Ferramentas avulsas ficam num menu da barra do topo, com este nome curto */
   menu?: string;
@@ -82,12 +82,39 @@ export const TOOLS: Tool[] = [
     source: 'Página "Normas sobre o Pix" do Banco Central',
   },
   {
+    path: '/mudancas-pix/',
+    title: 'O que muda no Pix em 2027',
+    short: 'Mudanças 2027',
+    description: 'As regras do Pix e do DICT já publicadas pelo BCB e a data em que passam a valer: cobrança híbrida, crédito no Pix, requisitos de UX 7.4, split tributário e o que mudou há pouco.',
+    icon: 'calendar',
+    menu: 'O que muda em 2027',
+    source: 'Resoluções BCB 587, 597 e 603/2026 e manuais do Pix (BCB)',
+  },
+  {
+    path: '/split-payment/',
+    title: 'Split payment da Reforma Tributária',
+    short: 'Split payment',
+    description: 'Como a CBS e o IBS saem do pagamento entre empresas no Pix, na TED e no boleto: os dois modelos, a calculadora do valor segregado e o validador do bloco de tributo da pacs.008 e da pain.013.',
+    icon: 'split',
+    menu: 'Split payment (CBS e IBS)',
+    source: 'Manual de Operações do Split Payment 1.0.1 (CGIBS) e Catálogo de Mensagens do SPI 5.13.2 (BCB)',
+  },
+  {
+    path: '/cnpj-alfanumerico/',
+    title: 'Gerador e validador de CNPJ alfanumérico',
+    short: 'CNPJ alfanumérico',
+    description: 'Gere CNPJs alfanuméricos ou numéricos válidos para teste e valide qualquer CNPJ, com o cálculo do dígito verificador passo a passo.',
+    icon: 'cnpj',
+    menu: 'CNPJ alfanumérico',
+    source: 'Receita Federal (IN RFB nº 2.229/2024)',
+  },
+  {
     path: '/simulador-dict/',
     title: 'Simulador de fichas do DICT',
     short: 'Simulador DICT',
-    description: 'Veja o balde de fichas (token bucket) das consultas de chave Pix: 200, 404, 429 e devolução por pagamento.',
+    description: 'Veja o balde de fichas (token bucket) das consultas de chave Pix: 200, 400, 404, 429 e devolução por pagamento.',
     icon: 'bucket',
-    source: 'Especificação da API do DICT',
+    source: 'Especificação da API do DICT 2.13.0',
   },
 ];
 

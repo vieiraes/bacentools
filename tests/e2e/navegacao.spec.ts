@@ -6,7 +6,7 @@ test.describe('navegação e SEO', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('BacenTools');
     const cards = page.getByRole('navigation', { name: 'Ferramentas do Pix' }).getByRole('link');
-    await expect(cards).toHaveCount(9);
+    await expect(cards).toHaveCount(10);
     await expect(page.getByRole('navigation', { name: 'Ferramentas do SPB' }).getByRole('link').first()).toHaveAttribute('href', '/spb/');
     for (const [name, path, h1] of [
       [/^Bancos/, '/bancos/', 'Bancos'],
@@ -17,6 +17,7 @@ test.describe('navegação e SEO', () => {
       [/^Decodificador de QR Code/, '/decodificador-pix/', 'Decodificador de QR Code Pix'],
       [/^Decodificador de EndToEndId/, '/identificadores-pix/', 'Decodificador de EndToEndId e UUID'],
       [/^Simulador de fichas/, '/simulador-dict/', 'Simulador de fichas do DICT'],
+      [/^Gerador e validador de CNPJ/, '/cnpj-alfanumerico/', 'Gerador e validador de CNPJ alfanumérico'],
     ] as const) {
       await page.goto('/');
       await cards.filter({ hasText: name }).click();
@@ -33,6 +34,9 @@ test.describe('navegação e SEO', () => {
       ['Decodificador Pix (QR Code)', '/decodificador-pix/'],
       ['Decodificador UUID v7 e EndToEndId', '/identificadores-pix/'],
       ['Links oficiais do Pix', '/links-pix/'],
+      ['O que muda em 2027', '/mudancas-pix/'],
+      ['Split payment (CBS e IBS)', '/split-payment/'],
+      ['CNPJ alfanumérico', '/cnpj-alfanumerico/'],
     ] as const) {
       if (isMobile) {
         await page.getByRole('button', { name: 'Abrir menu' }).click();
@@ -43,6 +47,38 @@ test.describe('navegação e SEO', () => {
       }
       await expect(page).toHaveURL(path);
     }
+  });
+
+  test('abrir menu ou select não trava a rolagem (a página não pula para o lado)', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'no celular os menus do topo viram gaveta e a barra de rolagem não ocupa espaço');
+    await mockSources(page);
+    await page.goto('/');
+    const travada = () => page.evaluate(() => document.body.style.overflow === 'hidden' || document.body.style.paddingRight !== '');
+    for (const nome of ['Ferramentas', 'SPB e TED']) {
+      await page.getByRole('banner').getByRole('button', { name: nome }).click();
+      await expect(page.getByRole('menu')).toBeVisible();
+      expect(await travada(), nome).toBe(false);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('menu')).toHaveCount(0);
+    }
+    await page.goto('/simulador-dict/');
+    await page.getByLabel('Tipo de chave').click();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    expect(await travada(), 'select').toBe(false);
+  });
+
+  test('rodapé mostra a versão publicada (package.json + commit) e leva às novidades', async ({ page }) => {
+    await mockSources(page);
+    await page.goto('/');
+    const versao = page.getByTestId('versao');
+    await expect(versao).toHaveText(/^v\d+\.\d+\.\d+ ·[0-9a-f]{7,}\*?$|^v\d+\.\d+\.\d+ ·nogit$/);
+    await expect(versao).toHaveAttribute('title', /^BacenTools v\d+\.\d+\.\d+ · \S+ · build \d{2}\/\d{2}\/\d{4}/);
+    const numero = (await versao.innerText()).split(' ')[0];
+    await versao.click();
+    await expect(page).toHaveURL('/novidades/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Novidades');
+    await expect(page.getByRole('article').first().getByRole('heading', { level: 2 })).toHaveText(numero);
+    await expect(page.getByRole('article').first()).toContainText('Versão atual');
   });
 
   test('menu "SPB e TED" leva à área do SPB (gaveta no celular)', async ({ page, isMobile }) => {
@@ -94,11 +130,12 @@ test.describe('SEO: páginas por código de erro', () => {
     await expect(page).toHaveURL(/\/cenarios-pix\/#pacs002-AC06$/);
   });
 
-  test('índice lista os 75 códigos com links e o sitemap inclui as páginas', async ({ page, request }) => {
+  test('índice lista os 76 códigos com links e o sitemap inclui as páginas', async ({ page, request }) => {
     await page.goto('/erros-pix/');
-    await expect(page.locator('a[href^="/erros-pix/"]')).toHaveCount(75);
+    await expect(page.locator('a[href^="/erros-pix/"]')).toHaveCount(76);
     const xml = await (await request.get('/sitemap.xml')).text();
     expect(xml).toContain('https://bacentools.web.app/erros-pix/devolucao-md06/');
     expect(xml).toContain('https://bacentools.web.app/erros-pix/dict-429-rate-limited/');
+    expect(xml).toContain('https://bacentools.web.app/erros-pix/dict-400-account-type-invalid/');
   });
 });

@@ -43,7 +43,8 @@ export const GRUPOS_SPB: GrupoLinks[] = [
     descricao: 'Por onde as mensagens trafegam e as regras de segurança.',
     links: [
       { titulo: 'Manual de Redes do SFN', descricao: 'A Rede do Sistema Financeiro Nacional (RSFN) e os provedores homologados.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual_de_Redes_do_SFN_Ver_9.4.pdf`, versao: '9.4', tipo: 'pdf' },
-      { titulo: 'Manual de Segurança do SFN, Volume I', descricao: 'Aspectos gerais de segurança: certificados, criptografia e assinatura das mensagens.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.I%20-%20v6_00.pdf`, versao: '6.00', tipo: 'pdf' },
+      { titulo: 'Manual de Segurança do SFN, Volume I', descricao: 'Aspectos gerais de segurança: certificados, criptografia e assinatura das mensagens.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.I%20-%20v6.01.pdf`, versao: '6.01', tipo: 'pdf' },
+      { titulo: 'Manual de Segurança do SFN, Volume II', descricao: 'Segurança do Pix: requisitos de segurança específicos do arranjo.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Manual%20de%20Seguran%C3%A7a%20do%20SFN%20-%20Vol.II%20-%20v6.01.pdf`, versao: '6.01', tipo: 'pdf' },
     ],
   },
   {

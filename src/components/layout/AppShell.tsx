@@ -24,6 +24,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import HandymanIcon from '@mui/icons-material/Handyman';
 import { BotaoPreferenciasCookies } from '@/components/Analytics';
 import { ToolIcon } from '@/components/ToolIcon';
+import { VersionBadge } from '@/components/layout/VersionBadge';
 import { CRIADOR, SITE, TOOLS, secaoDe, type Tool } from '@/lib/tools';
 import SyncAltIcon from '@mui/icons-material/SyncAlt';
 
@@ -146,8 +147,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Typography variant="body2" color="text.secondary" align="center">
             {SITE.name}: ferramentas gratuitas, sem cadastro. Dados públicos do Banco Central (direto ou pela BrasilAPI). Não é um
             serviço oficial do BCB. <a href={SITE.repo}>Código aberto no GitHub</a>. Criado por{' '}
-            <Link href="/sobre/">{CRIADOR.nome}</Link>, {CRIADOR.papel}. <Link href="/privacidade/">Privacidade</Link> · <BotaoPreferenciasCookies />.
+            <Link href="/sobre/">{CRIADOR.nome}</Link>, {CRIADOR.papel}. <Link href="/novidades/">Novidades</Link> · <Link href="/privacidade/">Privacidade</Link> · <BotaoPreferenciasCookies />.
           </Typography>
+          <VersionBadge />
         </Container>
       </Box>
     </Box>

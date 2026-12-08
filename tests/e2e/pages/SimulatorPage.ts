@@ -7,12 +7,14 @@ export type BucketId = 'user-v1' | 'user-v2' | 'participant';
 export class SimulatorPage {
   readonly consultFoundBtn: Locator;
   readonly consultNotFoundBtn: Locator;
+  readonly consultInvalidBtn: Locator;
   readonly payBtn: Locator;
   readonly log: Locator;
 
   constructor(readonly page: Page) {
     this.consultFoundBtn = page.getByTestId('consult-found');
     this.consultNotFoundBtn = page.getByTestId('consult-not-found');
+    this.consultInvalidBtn = page.getByTestId('consult-invalid');
     this.payBtn = page.getByTestId('pay');
     this.log = page.getByTestId('log');
   }
@@ -41,6 +43,7 @@ export class SimulatorPage {
 
   async consultFound(times = 1) { for (let i = 0; i < times; i++) await this.consultFoundBtn.click(); }
   async consultNotFound(times = 1) { for (let i = 0; i < times; i++) await this.consultNotFoundBtn.click(); }
+  async consultInvalid() { await this.consultInvalidBtn.click(); }
   async pay() { await this.payBtn.click(); }
 
   tokens(bucket: BucketId) { return this.page.getByTestId(`tokens-${bucket}`); }

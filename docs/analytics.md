@@ -39,7 +39,8 @@ Implementado em 27/10/2026, no mesmo modelo do RTQuímico:
 | `simulator_action` | Consulta 200/404 ou Pix enviado no simulador do DICT | `action`, `key_type` |
 | `copy_ispb` | Copiou um ISPB | `item_id` |
 | `generate_brcode` | Copiou ou baixou um QR Code do gerador (a chave não é enviada) | `action` (copiar, baixar_png), `key_type`, `item_id` (com_valor, sem_valor) |
-| `decode` | Colou algo no decodificador de QR Code Pix, de EndToEndId/UUID ou no validador de XML da TED (`area` = xml-spb) (só quando para de digitar; o código colado não é enviado) | `area` (brcode, identificador), `item_id` (tipo), `result` |
+| `generate_cnpj` | Gerou CNPJs de teste (os números não são enviados) | `item_id` (alfanumerico, numerico), `value` (quantidade) |
+| `decode` | Colou algo no decodificador de QR Code Pix, de EndToEndId/UUID ou no validador de XML da TED (`area` = xml-spb), no validador de CNPJ (`area` = cnpj) ou no validador do bloco de tributo do split payment (`area` = split-xml) (só quando para de digitar; o código colado não é enviado) | `area` (brcode, identificador), `item_id` (tipo), `result` |
 | `file_download` | Abriu o PDF de um informe do BCB | `file_name`, `link_url`, `area` |
 | `source_fallback` | A BrasilAPI caiu e o site usou a cópia diária | `source` |
 | `consent_choice` | Aceitou o aviso de cookies (quem recusa não é medido, então a recusa não aparece) | `choice` (`granted`) |

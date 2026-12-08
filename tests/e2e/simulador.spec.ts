@@ -32,6 +32,17 @@ test.describe('simulador do DICT: regra de contagem', () => {
     await expect(sim.payBtn).toBeDisabled();
   });
 
+  test('400 (chave em formato inválido) tira 1 do usuário e 1 do participante, e não libera Pix', async ({ page }) => {
+    const sim = new SimulatorPage(page);
+    await sim.open();
+    await sim.scenario({ keyType: 'PHONE' });
+    await sim.consultInvalid();
+    await expect(sim.lastStatus()).toHaveText('400');
+    await expect(sim.tokens('user-v1')).toHaveText('99');
+    await expect(sim.tokens('participant')).toHaveText('499');
+    await expect(sim.payBtn).toBeDisabled();
+  });
+
   test('Pix devolve as fichas uma única vez; PJ tem balde de 1.000 e devolve 2', async ({ page }) => {
     const sim = new SimulatorPage(page);
     await sim.open();

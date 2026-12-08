@@ -4,8 +4,8 @@
  * O DICT usa o algoritmo token bucket ("balde de fichas"). Cada consulta de chave (getEntry) passa por
  * três baldes ao mesmo tempo: dois do usuário final (um por grupo de tipo de chave) e um do participante (ISPB).
  *
- * Fonte: especificação da API do DICT, seção "Limitação de requisições", reproduzida em
- * https://developers.openpix.com.br/en/dict (DICT API 2.4.3) e changelog oficial em
+ * Fonte: especificação da API do DICT 2.13.0, seção "Limitação de requisições > Regras de contagem das políticas"
+ * (https://www.bcb.gov.br/content/estabilidadefinanceira/pix/API-DICT.html), e changelog oficial em
  * https://www.bcb.gov.br/content/estabilidadefinanceira/pix/changelog.html
  *
  * Tudo aqui é função pura: recebe o estado e o instante (ms) e devolve um estado novo. Sem React, sem relógio global.
@@ -39,10 +39,13 @@ export const PARTICIPANT_BUCKETS: Record<ParticipantCategory, BucketConfig> = {
   H: { capacity: 50, refillPerMinute: 2 },
 };
 
-/** Regras de contagem: quanto cada resposta tira e quanto o pagamento devolve. */
+/**
+ * Regras de contagem: quanto cada resposta tira e quanto o pagamento devolve.
+ * 200 e 400 (requisição inválida) tiram o mesmo; 5XX não tira nada (por isso não aparece aqui).
+ */
 export const COUNTING = {
-  user: { found: 1, notFound: 20, paymentRefund: { PF: 1, PJ: 2 } as Record<PersonType, number> },
-  participant: { found: 1, notFound: 3, paymentRefund: 1 },
+  user: { found: 1, invalid: 1, notFound: 20, paymentRefund: { PF: 1, PJ: 2 } as Record<PersonType, number> },
+  participant: { found: 1, invalid: 1, notFound: 3, paymentRefund: 1 },
 } as const;
 
 /** EMAIL e PHONE contam no ANTISCAN; CPF, CNPJ e EVP no ANTISCAN_V2. */
@@ -130,7 +133,7 @@ export function refillAll(s: DictState, now: number): DictState {
   return { ...s, users, participant: refill(s.participant, now) };
 }
 
-export type ConsultStatus = 200 | 404 | 429;
+export type ConsultStatus = 200 | 400 | 404 | 429;
 
 export interface ConsultResult {
   state: DictState;
@@ -144,9 +147,10 @@ export interface ConsultResult {
 
 /**
  * Consulta de chave (getEntry). Com qualquer um dos dois baldes envolvidos em zero, responde 429 e não cobra nada.
- * Senão, cobra conforme o resultado: chave existe (200) ou não existe (404).
+ * Senão, cobra conforme o resultado: chave existe (200), não existe (404) ou requisição inválida, como a chave
+ * fora do formato do tipo (400, `invalidFormat`; aí `keyExists` não importa). A consulta 400 não gera endToEndId.
  */
-export function consultKey(s0: DictState, input: { userId: string; keyType: KeyType; keyExists: boolean; now: number }): ConsultResult {
+export function consultKey(s0: DictState, input: { userId: string; keyType: KeyType; keyExists: boolean; invalidFormat?: boolean; now: number }): ConsultResult {
   const user0 = s0.users[input.userId];
   if (!user0) throw new Error(`usuário desconhecido: ${input.userId}`);
   const s = refillAll(s0, input.now);
@@ -156,15 +160,16 @@ export function consultKey(s0: DictState, input: { userId: string; keyType: KeyT
   if (available(user.buckets[policy]) < 1) return { state: s, status: 429, limitedBy: policy };
   if (available(s.participant) < 1) return { state: s, status: 429, limitedBy: 'ENTRIES_READ_PARTICIPANT_ANTISCAN' };
 
-  const userCost = input.keyExists ? COUNTING.user.found : COUNTING.user.notFound;
-  const partCost = input.keyExists ? COUNTING.participant.found : COUNTING.participant.notFound;
+  const kind = input.invalidFormat ? 'invalid' : input.keyExists ? 'found' : 'notFound';
+  const userCost = COUNTING.user[kind];
+  const partCost = COUNTING.participant[kind];
   const next: DictState = {
     ...s,
     seq: s.seq + 1,
     participant: take(s.participant, partCost),
     users: { ...s.users, [user.id]: { ...user, buckets: { ...user.buckets, [policy]: take(user.buckets[policy], userCost) } } },
   };
-  if (!input.keyExists) return { state: next, status: 404, spent: { user: userCost, participant: partCost } };
+  if (kind !== 'found') return { state: next, status: kind === 'invalid' ? 400 : 404, spent: { user: userCost, participant: partCost } };
 
   const id = `E${s.ispb}${String(next.seq).padStart(8, '0')}`;
   next.consultations = { ...s.consultations, [id]: { id, userId: user.id, policy, paid: false } };

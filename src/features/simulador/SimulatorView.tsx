@@ -55,7 +55,7 @@ function Gauge({ id, title, policy, bucket, active }: { id: string; title: strin
   );
 }
 
-const statusColor = (s: LogEntry['status']) => (s === 200 || s === 'PAGO' ? 'success' : s === 404 ? 'warning' : 'error');
+const statusColor = (s: LogEntry['status']) => (s === 200 || s === 'PAGO' ? 'success' : s === 404 || s === 400 ? 'warning' : 'error');
 
 export function SimulatorView() {
   const sim = useSimulation();
@@ -98,6 +98,7 @@ export function SimulatorView() {
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 2 }}>
           <Button variant="contained" data-testid="consult-found" onClick={() => { sim.consult(userId, keyType, true); track('simulator_action', { action: 'consulta_200', key_type: keyType }); }}>Consultar chave que existe (200)</Button>
           <Button variant="contained" color="warning" data-testid="consult-not-found" onClick={() => { sim.consult(userId, keyType, false); track('simulator_action', { action: 'consulta_404', key_type: keyType }); }}>Consultar chave que não existe (404)</Button>
+          <Button variant="outlined" color="warning" data-testid="consult-invalid" onClick={() => { sim.consult(userId, keyType, false, true); track('simulator_action', { action: 'consulta_400', key_type: keyType }); }}>Consultar chave em formato inválido (400)</Button>
           <Button variant="contained" color="success" data-testid="pay" disabled={!sim.lastConsultation} onClick={() => { sim.pay(); track('simulator_action', { action: 'pix_enviado' }); }}>Enviar Pix da última consulta</Button>
           <Button variant="outlined" data-testid="reset" onClick={sim.reset}>Recomeçar</Button>
         </Box>
@@ -131,6 +132,7 @@ export function SimulatorView() {
             <TableHead><TableRow><TableCell>Evento</TableCell><TableCell>Usuário PF</TableCell><TableCell>Usuário PJ</TableCell><TableCell>Participante</TableCell></TableRow></TableHead>
             <TableBody>
               <TableRow><TableCell component="th" scope="row">Consulta com chave encontrada (200)</TableCell><TableCell>−{COUNTING.user.found}</TableCell><TableCell>−{COUNTING.user.found}</TableCell><TableCell>−{COUNTING.participant.found}</TableCell></TableRow>
+              <TableRow><TableCell component="th" scope="row">Consulta com chave em formato inválido (400)</TableCell><TableCell>−{COUNTING.user.invalid}</TableCell><TableCell>−{COUNTING.user.invalid}</TableCell><TableCell>−{COUNTING.participant.invalid}</TableCell></TableRow>
               <TableRow><TableCell component="th" scope="row">Consulta com chave inexistente (404)</TableCell><TableCell>−{COUNTING.user.notFound}</TableCell><TableCell>−{COUNTING.user.notFound}</TableCell><TableCell>−{COUNTING.participant.notFound}</TableCell></TableRow>
               <TableRow><TableCell component="th" scope="row">Pix enviado (mesmo endToEndId)</TableCell><TableCell>+{COUNTING.user.paymentRefund.PF}</TableCell><TableCell>+{COUNTING.user.paymentRefund.PJ}</TableCell><TableCell>+{COUNTING.participant.paymentRefund}</TableCell></TableRow>
               <TableRow><TableCell component="th" scope="row">Tamanho do balde</TableCell><TableCell>{USER_BUCKETS.PF.capacity}</TableCell><TableCell>{num(USER_BUCKETS.PJ.capacity)}</TableCell><TableCell>50 a 50.000 (categoria H a A)</TableCell></TableRow>
@@ -140,7 +142,8 @@ export function SimulatorView() {
         </TableContainer>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
           Hipótese do simulador: a especificação não define saldo negativo, então uma cobrança maior que o saldo zera o balde.
-          Fonte: especificação da API do DICT, seção “Limitação de requisições” (<Link href="https://developers.openpix.com.br/en/dict">cópia pública</Link>) e{' '}
+          Respostas 5XX (falha do próprio DICT) não tiram fichas.
+          Fonte: <Link href="https://www.bcb.gov.br/content/estabilidadefinanceira/pix/API-DICT.html">especificação da API do DICT 2.13.0</Link>, seção “Limitação de requisições”, e{' '}
           <Link href="https://www.bcb.gov.br/content/estabilidadefinanceira/pix/changelog.html">changelog do BCB</Link>. Simulação educativa.
         </Typography>
       </Paper>

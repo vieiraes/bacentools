@@ -52,3 +52,6 @@ blob-report/
 # cache de deploy do Firebase
 .firebase/
 links-check-report.md
+
+# arquivos de apoio locais (prints, rascunhos)
+/tmp/

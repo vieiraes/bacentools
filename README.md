@@ -31,7 +31,9 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 | 🔳 | **[Decodificador de QR Code Pix](https://bacentools.web.app/decodificador-pix/)** | Cole um Pix Copia e Cola: tipo (estático, dinâmico, composto), chave, valor, txid, URL e CRC, com cada campo conferido e a seção do manual. Mostra o CRC certo quando o informado está errado | Manual de Padrões para Iniciação do Pix 2.10.0 |
 | 🆔 | **[Decodificador de EndToEndId e UUID](https://bacentools.web.app/identificadores-pix/)** | Quem gerou um EndToEndId ou RtrId (nome da instituição pelo ISPB), quando (UTC e Brasília) e o que está fora do formato. Também lê UUID, inclusive a data do v7 | Catálogo do SPI 5.13.2 e RFC 9562 |
 | 🔗 | **[Links oficiais do Pix](https://bacentools.web.app/links-pix/)** | Regulamento, manuais (com a versão vigente), instruções normativas, catálogos, API Pix e API do DICT, agrupados por uso | Página "Normas sobre o Pix" do BCB |
-| 💧 | **[Simulador de fichas do DICT](https://bacentools.web.app/simulador-dict/)** | O *token bucket* das consultas de chave Pix: 200, 404, 429, reposição e devolução por pagamento | Especificação da API do DICT |
+| 📅 | **[O que muda no Pix em 2027](https://bacentools.web.app/mudancas-pix/)** | As regras já publicadas e a data em que passam a valer (cobrança híbrida, crédito no Pix, UX 7.4, split tributário), com contagem de dias, e as mudanças recentes | Res. BCB 587, 597 e 603/2026 e manuais do Pix |
+| 🪪 | **[Gerador e validador de CNPJ alfanumérico](https://bacentools.web.app/cnpj-alfanumerico/)** | Gera CNPJs válidos para teste (alfanuméricos ou numéricos) e valida qualquer CNPJ, com o cálculo do DV passo a passo | IN RFB nº 2.229/2024 |
+| 💧 | **[Simulador de fichas do DICT](https://bacentools.web.app/simulador-dict/)** | O *token bucket* das consultas de chave Pix: 200, 400, 404, 429, reposição e devolução por pagamento | Especificação da API do DICT 2.13.0 |
 
 ### 🔁 SPB e TED
 

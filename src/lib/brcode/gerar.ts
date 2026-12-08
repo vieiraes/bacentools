@@ -1,4 +1,5 @@
 // Gerador de BR Code estático (Pix Copia e Cola + QR Code), conferido pelo próprio decodificador antes de sair.
+import { cnpjValido } from '@/lib/cnpj';
 import { crc16, decodificarBrCode, GUI_PIX, tipoDaChave, type TipoChave } from './brcode';
 
 export const LIMITES = {
@@ -42,8 +43,6 @@ export function normalizarChave(entrada: string): string {
   return s;
 }
 
-const peso = (c: string) => c.charCodeAt(0) - 48; // CNPJ alfanumérico: valor do caractere = código ASCII − 48
-
 /** Dígitos verificadores de CPF (módulo 11). */
 export function cpfValido(cpf: string): boolean {
   if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
@@ -55,18 +54,8 @@ export function cpfValido(cpf: string): boolean {
   return dv(9) === Number(cpf[9]) && dv(10) === Number(cpf[10]);
 }
 
-/** Dígitos verificadores de CNPJ, numérico ou alfanumérico (mesmo cálculo, com o valor ASCII − 48 de cada caractere). */
-export function cnpjValido(cnpj: string): boolean {
-  if (!/^[0-9A-Z]{12}\d{2}$/.test(cnpj) || /^(\d)\1{13}$/.test(cnpj)) return false;
-  const dv = (base: string) => {
-    const pesos = base.length === 12 ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2] : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
-    const r = [...base].reduce((s, c, i) => s + peso(c) * pesos[i], 0) % 11;
-    return r < 2 ? 0 : 11 - r;
-  };
-  const d1 = dv(cnpj.slice(0, 12));
-  const d2 = dv(cnpj.slice(0, 12) + d1);
-  return d1 === Number(cnpj[12]) && d2 === Number(cnpj[13]);
-}
+/** Dígitos verificadores de CNPJ, numérico ou alfanumérico: o cálculo fica em lib/cnpj (o mesmo da ferramenta de CNPJ). */
+export { cnpjValido };
 
 /** "1.234,50" ou "1234.5" → "1234.50"; vazio → undefined; inválido → null. */
 export function normalizarValor(entrada?: string): string | undefined | null {

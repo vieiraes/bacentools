@@ -61,16 +61,17 @@ export class SimulationStore {
     this.set({ speed });
   }
 
-  consult(userId: string, keyType: KeyType, keyExists: boolean) {
+  /** `keyExists` false = chave inexistente (404); `invalidFormat` = chave fora do formato do tipo (400). */
+  consult(userId: string, keyType: KeyType, keyExists: boolean, invalidFormat = false) {
     const now = this.now();
-    const r = consultKey(this.snap.state, { userId, keyType, keyExists, now });
+    const r = consultKey(this.snap.state, { userId, keyType, keyExists, invalidFormat, now });
     const who = USERS.find((u) => u.id === userId)!;
     this.set({
       state: r.state,
       lastConsultation: r.consultationId ?? this.snap.lastConsultation,
       log: this.push({
         at: now,
-        action: `Consulta chave ${keyType} (${keyExists ? 'existe' : 'não existe'}) · ${who.personType}`,
+        action: `Consulta chave ${keyType} (${invalidFormat ? 'formato inválido' : keyExists ? 'existe' : 'não existe'}) · ${who.personType}`,
         status: r.status,
         detail: r.status === 429
           ? `Bloqueado por ${r.limitedBy}. Nada foi cobrado.`
@@ -114,7 +115,7 @@ export function useSimulation() {
   return {
     ...snap,
     setSpeed: (v: number) => store.setSpeed(v),
-    consult: (u: string, k: KeyType, e: boolean) => store.consult(u, k, e),
+    consult: (u: string, k: KeyType, e: boolean, invalido = false) => store.consult(u, k, e, invalido),
     pay: () => store.pay(),
     changeCategory: (c: ParticipantCategory) => store.changeCategory(c),
     reset: () => store.reset(),

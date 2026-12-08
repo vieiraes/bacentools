@@ -1,7 +1,7 @@
 // Links oficiais do Pix. Fonte principal: página "Normas sobre o Pix" do BCB (bcb.gov.br/estabilidadefinanceira/pix-normas),
 // lida em 11/10/2026. Cada link foi aberto e conferido (PDF existe, página existe na API do site do BCB).
 
-export const LINKS_CONFERIDOS_EM = '2026-10-13';
+export const LINKS_CONFERIDOS_EM = '2026-12-08';
 
 export interface LinkOficial {
   titulo: string;
@@ -44,7 +44,7 @@ export const GRUPOS: GrupoLinks[] = [
       { titulo: 'Catálogo de Mensagens do SPI (planilhas, XSDs e exemplos)', descricao: 'Definição campo a campo das mensagens ISO 20022 do SPI e os códigos de erro.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Catalogos/spi.5.13.2.zip`, versao: '5.13.2', tipo: 'zip' },
       { titulo: 'Catálogo de Serviços do SFN, Volume VI: Pagamentos Instantâneos', descricao: 'Os serviços do SPI e do DICT e as regras de cada mensagem.', url: `${BCB}/content/estabilidadefinanceira/cedsfn/Catalogos/Catalogo_de_Servicos_do_SFN_Volume_VI_Versao_513.pdf`, versao: '5.13', tipo: 'pdf' },
       { titulo: 'Comunicação de dados no SFN (Redes, Segurança, Interfaces)', descricao: 'Página com o Manual de Redes, o Manual de Segurança e o Manual das Interfaces de Comunicação do SFN, e todos os catálogos.', url: `${BCB}/estabilidadefinanceira/comunicacaodados`, tipo: 'pagina' },
-      { titulo: 'Especificação da API do DICT', descricao: 'Endpoints, erros e limites de consulta (token bucket) do diretório de chaves.', url: `${BCB}/content/estabilidadefinanceira/pix/API-DICT.html`, versao: '2.12.1', tipo: 'pagina' },
+      { titulo: 'Especificação da API do DICT', descricao: 'Endpoints, erros e limites de consulta (token bucket) do diretório de chaves.', url: `${BCB}/content/estabilidadefinanceira/pix/API-DICT.html`, versao: '2.13.0', tipo: 'pagina' },
       { titulo: 'API Pix (repositório do BCB no GitHub)', descricao: 'Especificação OpenAPI da API Pix: cobranças, Pix recebidos, devoluções e webhooks.', url: 'https://github.com/bacen/pix-api', tipo: 'codigo' },
     ],
   },

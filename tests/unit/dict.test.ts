@@ -31,8 +31,29 @@ describe('parâmetros oficiais (tabela da especificação do DICT)', () => {
   ] as const)('participante categoria %s: %i fichas, %i/min', (cat, capacity, refillPerMinute) => {
     expect(PARTICIPANT_BUCKETS[cat]).toEqual({ capacity, refillPerMinute });
   });
-  it('contagem: 200 tira 1/1, 404 tira 20/3, pagamento devolve PF +1, PJ +2 e participante +1', () => {
-    expect(COUNTING).toEqual({ user: { found: 1, notFound: 20, paymentRefund: { PF: 1, PJ: 2 } }, participant: { found: 1, notFound: 3, paymentRefund: 1 } });
+  it('contagem (API 2.13.0): 200 e 400 tiram 1/1, 404 tira 20/3, pagamento devolve PF +1, PJ +2 e participante +1', () => {
+    expect(COUNTING).toEqual({
+      user: { found: 1, invalid: 1, notFound: 20, paymentRefund: { PF: 1, PJ: 2 } },
+      participant: { found: 1, invalid: 1, notFound: 3, paymentRefund: 1 },
+    });
+  });
+});
+
+describe('consulta com chave em formato inválido (400)', () => {
+  it('responde 400, tira 1 ficha do usuário e 1 do participante e não gera endToEndId', () => {
+    const r = consultKey(fresh(), { userId: 'pf', keyType: 'EMAIL', keyExists: true, invalidFormat: true, now: T0 });
+    expect(r.status).toBe(400);
+    expect(r.consultationId).toBeUndefined();
+    expect(r.spent).toEqual({ user: 1, participant: 1 });
+    expect(userTokens(r.state, 'pf', 'EMAIL')).toBe(99);
+    expect(available(r.state.participant)).toBe(499);
+    expect(r.state.consultations).toEqual({});
+  });
+  it('com o balde do usuário zerado responde 429 antes de olhar o formato e não cobra nada', () => {
+    const s = withTokens(fresh(), { id: 'pf', key: 'CPF' }, 0);
+    const r = consultKey(s, { userId: 'pf', keyType: 'CPF', keyExists: false, invalidFormat: true, now: T0 });
+    expect(r.status).toBe(429);
+    expect(available(r.state.participant)).toBe(500);
   });
 });
 

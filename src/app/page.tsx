@@ -8,6 +8,7 @@ import Chip from '@mui/material/Chip';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
+import { DestaqueMudancas } from '@/components/DestaqueMudancas';
 import { JsonLd } from '@/components/JsonLd';
 import { LeadForm } from '@/components/LeadForm';
 import { ToolIcon } from '@/components/ToolIcon';
@@ -17,7 +18,8 @@ import { DESCRICAO_SITE, jsonLdSite, metaPagina } from '@/lib/seo';
 const TITULO = `${SITE.name} · ${SITE.tagline}`;
 export const metadata: Metadata = { ...metaPagina({ path: '/', title: TITULO, description: DESCRICAO_SITE }), title: { absolute: TITULO } };
 
-const PIX = TOOLS.filter((t) => secaoDe(t) === 'pix');
+// "O que muda em 2027" tem destaque próprio no topo, então não se repete entre os cartões
+const PIX = TOOLS.filter((t) => secaoDe(t) === 'pix' && t.path !== '/mudancas-pix/');
 const SPB = TOOLS.filter((t) => secaoDe(t) === 'spb');
 
 function Cartoes({ tools, label }: { tools: Tool[]; label: string }) {
@@ -55,6 +57,8 @@ export default function Home() {
           o que o BCB publicou nos informes do SPI e do STR, e como funciona o limite de consultas do DICT. Tudo de graça e sem cadastro.
         </Typography>
       </Box>
+
+      <DestaqueMudancas />
 
       <Box component="section" aria-labelledby="secao-pix">
         <Typography id="secao-pix" variant="h2" sx={{ mb: 1.5 }}>Pix</Typography>

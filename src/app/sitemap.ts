@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ERROS.map((e) => ({ url: `${SITE.url}/erros-pix/${slugDe(e)}/`, priority: 0.6 })),
     ...ERROS_SPB.map((e) => ({ url: `${SITE.url}/spb/erros/${e.codigo.toLowerCase()}/`, priority: 0.4 })),
     { url: `${SITE.url}/sobre/`, priority: 0.5 },
+    { url: `${SITE.url}/novidades/`, priority: 0.5 },
     { url: `${SITE.url}/privacidade/`, priority: 0.2 },
   ];
 }
