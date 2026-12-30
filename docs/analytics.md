@@ -44,7 +44,7 @@ Implementado em 27/10/2026, no mesmo modelo do RTQuímico:
 | `file_download` | Abriu o PDF de um informe do BCB | `file_name`, `link_url`, `area` |
 | `source_fallback` | A BrasilAPI caiu e o site usou a cópia diária | `source` |
 | `consent_choice` | Aceitou o aviso de cookies (quem recusa não é medido, então a recusa não aparece) | `choice` (`granted`) |
-| `generate_lead` | Deixou contato (formulário de contato; até 12/2026, também a newsletter) | `lead_type`, `perfil` |
+| `generate_lead` | Deixou contato (formulário e newsletter, retirados em 12/2026; hoje o contato é o `contact_click` do WhatsApp) | `lead_type`, `perfil` |
 | `contact_click` | Clicou no e-mail, LinkedIn ou site do criador | `channel` |
 
 **Números a partir de 27/10/2026:** antes, o GA recebia sinais sem cookie de quem não aceitava e o Google estimava essas visitas. Agora só conta quem aceita, então usuários e sessões caem nos relatórios. Não é queda de audiência.
@@ -96,7 +96,7 @@ Entre em **analytics.google.com** › propriedade **bacentools** › **Administr
 
 ## Leads
 
-**Onde entram:** formulário de contato/contratação em `/sobre/`. Cada envio gera o evento `generate_lead` no GA4, sem o e-mail.
+**Onde entram:** até 12/2026, formulário de contato em `/sobre/`, trocado pelo botão do WhatsApp. Cada envio gerava o evento `generate_lead` no GA4, sem o e-mail.
 
 **Onde ficam:** coleção `leads` do **Firestore** do projeto `bacentools`, região `southamerica-east1` (São Paulo).
 

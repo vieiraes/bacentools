@@ -10,6 +10,8 @@ import Typography from '@mui/material/Typography';
 import { DestaqueMudancas } from '@/components/DestaqueMudancas';
 import { JsonLd } from '@/components/JsonLd';
 import { OQueHaDeNovo } from '@/components/OQueHaDeNovo';
+import { FaixaPudim } from '@/components/Pudim';
+import { SecaoRecolhivel } from '@/components/SecaoRecolhivel';
 import { ToolIcon } from '@/components/ToolIcon';
 import { SITE, TOOLS, secaoDe, type Tool } from '@/lib/tools';
 import { dataBR } from '@/lib/mudancas';
@@ -67,29 +69,27 @@ export default function Home() {
 
       <DestaqueMudancas />
 
-      <Box component="section" aria-labelledby="secao-reforma" sx={{ mb: 5 }}>
-        <Typography id="secao-reforma" variant="h2">Reforma Tributária</Typography>
-        <Typography color="text.secondary" sx={{ mt: 0.5, mb: 1.5, maxWidth: '70ch' }}>
+      <SecaoRecolhivel id="secao-reforma" titulo="Reforma Tributária" resumo={`${REFORMA.length} ferramentas`}>
+        <Typography color="text.secondary" sx={{ mb: 1.5, maxWidth: '70ch' }}>
           A cobrança dos novos tributos começa em 1º de março de 2027. Entenda o que muda e o que isso tem a ver com o Pix, a TED e o boleto.
         </Typography>
         <Cartoes tools={REFORMA} label="Reforma Tributária" />
-      </Box>
+      </SecaoRecolhivel>
 
-      <Box component="section" aria-labelledby="secao-pix">
-        <Typography id="secao-pix" variant="h2" sx={{ mb: 1.5 }}>Pix</Typography>
+      <SecaoRecolhivel id="secao-pix" titulo="Pix" resumo={`${PIX.length} ferramentas`}>
         <Cartoes tools={PIX} label="Ferramentas do Pix" />
-      </Box>
+      </SecaoRecolhivel>
 
-      <Box component="section" aria-labelledby="secao-spb" sx={{ mt: 5 }}>
-        <Typography id="secao-spb" variant="h2">SPB e TED</Typography>
-        <Typography color="text.secondary" sx={{ mt: 0.5, mb: 1.5, maxWidth: '70ch' }}>
+      <SecaoRecolhivel id="secao-spb" titulo="SPB e TED" resumo={`${SPB.length} ferramentas`}>
+        <Typography color="text.secondary" sx={{ mb: 1.5, maxWidth: '70ch' }}>
           O Sistema de Pagamentos Brasileiro por trás da TED: mensagens do STR, horários, contratos XML e códigos de erro, direto do
           Catálogo de Serviços do SFN.
         </Typography>
         <Cartoes tools={SPB} label="Ferramentas do SPB" />
-      </Box>
+      </SecaoRecolhivel>
 
       <OQueHaDeNovo />
+      <FaixaPudim />
     </>
   );
 }

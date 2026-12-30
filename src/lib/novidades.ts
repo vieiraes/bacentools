@@ -17,6 +17,15 @@ export interface Versao { versao: string; data: string; titulo: string; itens: N
 
 export const VERSOES: Versao[] = [
   {
+    versao: '0.3.2',
+    data: '2026-12-30',
+    titulo: 'Página inicial que recolhe e contato pelo WhatsApp',
+    itens: [
+      { tipo: 'novo', texto: 'Página inicial: recolha e expanda as seções Reforma Tributária, Pix e SPB/TED.' },
+      { tipo: 'melhoria', texto: 'Contato direto pelo WhatsApp na página Sobre, no lugar do formulário de e-mail.', link: '/sobre/#contato' },
+    ],
+  },
+  {
     versao: '0.3.1',
     data: '2026-12-29',
     titulo: 'Split payment em destaque nas mensagens do SPB',

@@ -217,4 +217,5 @@ export const CRIADOR = {
   nome: 'Bruno Vieira',
   papel: 'QA especialista em meios de pagamento',
   github: 'https://github.com/vieiraes',
+  whatsapp: { numero: '5511989001603', mensagem: 'Olá, Bruno! Vim pelo BacenTools e quero falar sobre um projeto.' },
 };

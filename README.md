@@ -8,12 +8,12 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 
 ### 🔗 [bacentools.web.app](https://bacentools.web.app)
 
-**Versão 0.2.3** (29/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
+**Versão 0.3.2** (30/12/2026) · [o que mudou](https://bacentools.web.app/novidades/)
 
 [![CI](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml)
 [![Dados](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml)
 [![Licença](https://img.shields.io/badge/licença-Apache%202.0-0b4f9c)](LICENSE)
-![Testes](https://img.shields.io/badge/testes-323%20unit%20%2B%20218%20E2E-2e7d32)
+![Testes](https://img.shields.io/badge/testes-323%20unit%20%2B%20220%20E2E-2e7d32)
 [![Contribuições bem-vindas](https://img.shields.io/badge/contribuições-bem--vindas-2e7d32)](CONTRIBUTING.md#sua-primeira-contribuição)
 ![Acessibilidade](https://img.shields.io/badge/axe-WCAG%202.2%20AA-0b4f9c)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
@@ -143,7 +143,7 @@ tests/unit · tests/e2e      Vitest · Playwright
 - **Links oficiais conferidos toda semana:** a Action "Verificar links" abre cada link (pela API do site do BCB, porque ele responde 200 até para página que não existe), grava a data em `public/data/links-status.json` e abre uma issue se algum quebrar. A página `/links-pix/` lê esse arquivo direto do GitHub e mostra a última verificação.
 - **Cópia diária como reserva:** se a BrasilAPI cair, o site continua de pé e mostra a data da cópia.
 - **Regras isoladas em `lib/`:** dá para testar sem navegador.
-- **Leads no Firestore sem servidor:** o formulário grava direto do navegador; as `firestore.rules` só aceitam a criação de um lead válido e só o administrador lê. A mesma validação existe em `src/lib/leads.ts` (testada) e nas regras.
+- **Leads no Firestore sem servidor:** os contatos recebidos pelo antigo formulário (retirado em 12/2026) ficam no Firestore; as `firestore.rules` só aceitam a criação de um lead válido e só o administrador lê. A mesma validação existe em `src/lib/leads.ts` (testada) e nas regras.
 
 **Stack:** Next.js 15 (Turbopack), React 19, TypeScript, MUI 9 + MUI X DataGrid, Motion, TanStack Query, zod, Vitest, fast-check, Playwright, axe-core, GitHub Actions e Firebase Hosting.
 

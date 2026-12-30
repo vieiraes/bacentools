@@ -130,7 +130,7 @@ export type EventName =
   | 'decode' // colou algo no decodificador de QR Code Pix ou de identificadores
   | 'file_download' // PDF de informe do BCB
   | 'generate_lead' // deixou contato (newsletter ou contratação)
-  | 'contact_click' // clicou em e-mail/LinkedIn/site do criador
+  | 'contact_click' // clicou em WhatsApp/GitHub/formulário do criador
   | 'source_fallback'; // fonte fora do ar, usou a cópia diária
 
 /** Sem aceite, o gtag nem existe e o evento não sai do navegador. */

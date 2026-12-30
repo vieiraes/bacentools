@@ -73,14 +73,3 @@ export async function gaEvents(page: Page): Promise<{ name: string; params: Reco
       .map((a) => ({ name: a[1] as string, params: (a[2] ?? {}) as Record<string, unknown> })),
   );
 }
-
-/** Gravações enviadas ao Firestore (corpo do commit), para conferir o que o formulário mandou. */
-export async function capturarFirestore(page: Page, status = 200) {
-  const commits: (Record<string, unknown> & { _appCheck?: string })[] = [];
-  await page.route('https://firestore.googleapis.com/**', async (r) => {
-    commits.push({ ...(r.request().postDataJSON() ?? {}), _appCheck: r.request().headers()['x-firebase-appcheck'] });
-    if (status !== 200) return r.fulfill({ status, json: { error: { code: status, message: 'falhou', status: 'UNAVAILABLE' } } });
-    return r.fulfill({ json: { commitTime: '2026-10-11T12:00:00Z', writeResults: [{ updateTime: '2026-10-11T12:00:00Z' }] } });
-  });
-  return commits;
-}

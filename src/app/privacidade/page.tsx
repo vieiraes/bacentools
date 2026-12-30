@@ -33,16 +33,16 @@ export default function Page() {
       </Typography>
       <Typography component="h2" variant="h2" sx={{ mt: 3, mb: 1 }}>Dados que você nos envia</Typography>
       <Typography sx={{ mb: 2 }}>
-        Se você pedir contato, ou se inscreveu para receber novidades por e-mail (cadastro encerrado em dezembro de 2026), guardamos o que você informar (nome, e-mail, perfil, mensagem) no
-        Firebase, em servidores no Brasil (região de São Paulo), só para responder ou avisar das novidades que você pediu. Os dados não são
-        compartilhados com ninguém. Você pode pedir a exclusão a qualquer momento pelo formulário da página{' '}
-        <Link href="/sobre/#contato">Sobre</Link>, e ela é feita em até 15 dias.
+        O site não tem mais formulário nem cadastro. Quem pediu contato ou se inscreveu para receber novidades até dezembro de 2026 tem o
+        que informou (nome, e-mail, perfil, mensagem) guardado no Firebase, em servidores no Brasil (região de São Paulo), só para
+        responder ou avisar das novidades pedidas. Os dados não são compartilhados com ninguém. Você pode pedir a exclusão a qualquer
+        momento pelo WhatsApp da página <Link href="/sobre/#contato">Sobre</Link>, e ela é feita em até 15 dias. A conversa no WhatsApp
+        acontece lá e segue a política de privacidade do WhatsApp.
       </Typography>
       {RECAPTCHA_SITE_KEY && <>
       <Typography component="h2" variant="h2" sx={{ mt: 3, mb: 1 }}>Proteção contra robôs</Typography>
       <Typography sx={{ mb: 2 }}>
-        Os formulários usam o <strong>reCAPTCHA v3</strong> do Google, que funciona sem pedir que você resolva desafios. Ele só é carregado
-        quando você começa a preencher um formulário e serve para impedir envios automáticos. O uso do reCAPTCHA segue a{' '}
+        Só a área de administração usa o <strong>reCAPTCHA v3</strong> do Google, para impedir acessos automáticos. O uso do reCAPTCHA segue a{' '}
         <Link href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade</Link> e os{' '}
         <Link href="https://policies.google.com/terms?hl=pt-BR">Termos de Serviço</Link> do Google. As ferramentas do site (consultas,
         decodificadores, gerador, simulador) rodam no seu navegador e não usam reCAPTCHA.
@@ -54,7 +54,7 @@ export default function Page() {
         fica no rodapé de todas as páginas. Se recusar depois de ter aceitado, a contagem para na hora e os cookies do Google Analytics
         são apagados.
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 3 }}>Base legal: consentimento (LGPD, art. 7º, I) para o Analytics e para o contato.</Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mt: 3 }}>Base legal: consentimento (LGPD, art. 7º, I) para o Analytics e para os contatos recebidos.</Typography>
     </Paper>
   );
 }

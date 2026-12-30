@@ -3,6 +3,7 @@
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import { BotaoWhatsApp } from '@/components/BotaoWhatsApp';
 import { track } from '@/lib/analytics';
 import { CRIADOR } from '@/lib/tools';
 
@@ -10,11 +11,9 @@ import { CRIADOR } from '@/lib/tools';
 export function ContactLinks() {
   return (
     <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      <BotaoWhatsApp local="sobre-topo" />
       <Button variant="outlined" startIcon={<GitHubIcon />} href={CRIADOR.github} target="_blank" rel="noopener" onClick={() => track('contact_click', { channel: 'github' })}>
         GitHub
-      </Button>
-      <Button variant="outlined" href="#contato" onClick={() => track('contact_click', { channel: 'formulario' })}>
-        Falar comigo
       </Button>
     </Stack>
   );

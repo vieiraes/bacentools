@@ -177,3 +177,23 @@ test.describe('SEO: páginas por código de erro', () => {
     expect(xml).toContain('https://bacentools.web.app/erros-pix/dict-400-account-type-invalid/');
   });
 });
+
+test('página inicial: seções nascem abertas, recolhem e voltam a abrir ao recarregar', async ({ page }) => {
+  await mockSources(page);
+  await page.goto('/');
+  for (const [titulo, lista] of [['Reforma Tributária', 'Reforma Tributária'], ['Pix', 'Ferramentas do Pix'], ['SPB e TED', 'Ferramentas do SPB']]) {
+    const botao = page.getByRole('main').getByRole('heading', { level: 2 }).getByRole('button', { name: new RegExp(`^${titulo}`) });
+    const cartoes = page.getByRole('main').getByRole('navigation', { name: lista, exact: true });
+    await expect(botao).toHaveAttribute('aria-expanded', 'true');
+    await expect(cartoes).toBeVisible();
+    await botao.click();
+    await expect(botao).toHaveAttribute('aria-expanded', 'false');
+    await expect(cartoes).toBeHidden();
+    await botao.press('Enter');
+    await expect(cartoes).toBeVisible();
+    await botao.click();
+    await expect(cartoes).toBeHidden();
+  }
+  await page.reload();
+  await expect(page.getByRole('navigation', { name: 'Ferramentas do Pix' })).toBeVisible();
+});
