@@ -132,3 +132,21 @@ test.describe('XML da TED', () => {
     await expect(page.getByTestId('xml-veredito')).toContainText('XML válido');
   });
 });
+
+test('destaque do grupo Split nas mensagens STR0008 e STR0008R2', async ({ page }) => {
+  await mockSources(page);
+  await page.goto('/spb/mensagens/#STR0008');
+
+  for (const codigo of ['STR0008', 'STR0008R2']) {
+    await page.getByTestId(`msg-${codigo}`).click();
+
+    const detalhes = page.locator(`[data-split-details="Grupo_${codigo}_Split"]`);
+
+    await expect(detalhes.getByText('Split payment', { exact: true })).toBeVisible();
+    await expect(detalhes).toContainText('ambos Pessoa Jurídica');
+    await expect(detalhes.getByRole('link')).toHaveAttribute('href', '/split-payment/');
+  }
+
+  await page.getByTestId('msg-STR0008R1').click();
+  await expect(page.locator('[data-split-details]')).toHaveCount(0);
+});

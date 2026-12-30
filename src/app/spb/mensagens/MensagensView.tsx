@@ -34,12 +34,15 @@ const ROTULO_EVENTO: Record<string, string> = {
 };
 const PAPEL_MSG = (codigo: string) => (codigo.endsWith('R1') ? 'Resposta ao emissor (R1)' : codigo.endsWith('R2') ? 'Aviso ao destinatário (R2)' : 'Requisição');
 
-function Linhas({ campos, nivel = 0 }: { campos: Campo[]; nivel?: number }) {
+function Linhas({ campos, nivel = 0, regraSplit }: { campos: Campo[]; nivel?: number; regraSplit?: string }) {
   return campos.map((c) => {
     const dominio = c.tipo && DOMINIOS[c.tipo.nome] ? c.tipo.nome : undefined;
     return (
       <Fragment key={`${nivel}-${c.tag}`}>
-        <TableRow data-tag={c.tag}>
+        <TableRow
+          data-tag={c.tag}
+          sx={['Grupo_STR0008_Split', 'Grupo_STR0008R2_Split'].includes(c.tag) ? { bgcolor: 'action.hover' } : undefined}
+        >
           <TableCell sx={{ pl: 2 + nivel * 3, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
             {nivel ? '└ ' : ''}&lt;{c.tag}&gt;
           </TableCell>
@@ -60,15 +63,48 @@ function Linhas({ campos, nivel = 0 }: { campos: Campo[]; nivel?: number }) {
             )}
           </TableCell>
         </TableRow>
-        {c.campos && <Linhas campos={c.campos} nivel={nivel + 1} />}
+        {['Grupo_STR0008_Split', 'Grupo_STR0008R2_Split'].includes(c.tag) && (
+          <TableRow data-split-details={c.tag} sx={{ bgcolor: 'action.hover' }}>
+            <TableCell colSpan={4} sx={{ p: 0 }}>
+              <Stack
+                spacing={1}
+                sx={{
+                  position: 'sticky',
+                  left: 0,
+                  width: '100cqw',
+                  maxWidth: 720,
+                  boxSizing: 'border-box',
+                  p: 2,
+                  alignItems: 'flex-start',
+                }}
+              >
+                <Chip
+                  label="Split payment"
+                  size="small"
+                  color="primary"
+                  variant="outlined"
+                />
+                {regraSplit && (
+                  <Typography variant="body2" color="text.secondary">
+                    {regraSplit}
+                  </Typography>
+                )}
+                <MuiLink component={Link} href="/split-payment/">
+                  Saiba mais sobre o Split payment
+                </MuiLink>
+              </Stack>
+            </TableCell>
+          </TableRow>
+        )}
+        {c.campos && <Linhas campos={c.campos} nivel={nivel + 1} regraSplit={regraSplit} />}
       </Fragment>
     );
   });
 }
 
-function TabelaCampos({ campos, rotulo }: { campos: Campo[]; rotulo: string }) {
+function TabelaCampos({ campos, rotulo, regraSplit }: { campos: Campo[]; rotulo: string; regraSplit?: string }) {
   return (
-    <TableContainer tabIndex={0} role="region" aria-label={`${rotulo} (role para o lado)`}>
+    <TableContainer sx={{ containerType: 'inline-size' }} tabIndex={0} role="region" aria-label={`${rotulo} (role para o lado)`}>
       <Table size="small" aria-label={rotulo}>
         <TableHead>
           <TableRow>
@@ -78,7 +114,7 @@ function TabelaCampos({ campos, rotulo }: { campos: Campo[]; rotulo: string }) {
             <TableCell>Formato</TableCell>
           </TableRow>
         </TableHead>
-        <TableBody><Linhas campos={campos} /></TableBody>
+        <TableBody><Linhas campos={campos} regraSplit={regraSplit} /></TableBody>
       </Table>
     </TableContainer>
   );
@@ -150,7 +186,11 @@ export function MensagensView() {
       <Card>
         <CardContent>
           <Typography variant="h2" sx={{ mb: 1 }}>Campos ({mensagem.campos.length} no primeiro nível)</Typography>
-          <TabelaCampos campos={mensagem.campos} rotulo={`Campos da ${mensagem.codigo}`} />
+          <TabelaCampos
+            campos={mensagem.campos}
+            rotulo={`Campos da ${mensagem.codigo}`}
+            regraSplit={evento.regras.find((r) => r.codigo === 'RSTR0040')?.texto}
+          />
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
             {MULTIPLICIDADE.texto} <em>({MULTIPLICIDADE.fonte})</em>
           </Typography>
