@@ -8,7 +8,7 @@ test.describe('O que muda no Pix em 2027', () => {
     const destaque = page.getByTestId('destaque-mudancas');
     await expect(destaque.getByRole('heading', { name: 'O que muda no Pix em 2027' })).toBeVisible();
     const topoDestaque = (await destaque.boundingBox())!.y;
-    const topoPix = (await page.getByRole('heading', { name: 'Pix', exact: true }).boundingBox())!.y;
+    const topoPix = (await page.getByRole('heading', { level: 2, name: /^Pix\s*\d+ ferramentas/ }).boundingBox())!.y;
     expect(topoDestaque).toBeLessThan(topoPix);
     await expect(destaque.getByRole('listitem').filter({ hasText: '01/02/2027' })).toContainText('faltam 55 dias');
     await expect(destaque).toContainText('08/01/2027');
