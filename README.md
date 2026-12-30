@@ -13,7 +13,7 @@ Consultas rápidas e simuladores do dia a dia de quem trabalha com pagamentos in
 [![CI](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/ci.yml)
 [![Dados](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml/badge.svg)](https://github.com/vieiraes/bacentools/actions/workflows/dados.yml)
 [![Licença](https://img.shields.io/badge/licença-Apache%202.0-0b4f9c)](LICENSE)
-![Testes](https://img.shields.io/badge/testes-319%20unit%20%2B%20216%20E2E-2e7d32)
+![Testes](https://img.shields.io/badge/testes-323%20unit%20%2B%20218%20E2E-2e7d32)
 [![Contribuições bem-vindas](https://img.shields.io/badge/contribuições-bem--vindas-2e7d32)](CONTRIBUTING.md#sua-primeira-contribuição)
 ![Acessibilidade](https://img.shields.io/badge/axe-WCAG%202.2%20AA-0b4f9c)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
@@ -171,12 +171,10 @@ Toda contribuição aceita ganha crédito na página de [Novidades](https://bace
 ### 🙌 Quem já contribuiu
 
 <p>
-  <a href="https://github.com/victorvlr" title="victorvlr"><img src="https://github.com/victorvlr.png?size=96" width="64" height="64" alt="victorvlr" /></a>
+  <a href="https://github.com/victorvlr" title="victorvlr"><img src="https://github.com/victorvlr.png?size=96" width="48" height="48" alt="victorvlr" /></a>
+  <a href="https://github.com/pedro-joaquim244" title="pedro-joaquim244"><img src="https://github.com/pedro-joaquim244.png?size=96" width="48" height="48" alt="pedro-joaquim244" /></a>
+  <a href="https://github.com/RosApr" title="RosApr"><img src="https://github.com/RosApr.png?size=96" width="48" height="48" alt="RosApr" /></a>
 </p>
-
-| | Contribuição |
-|---|---|
-| [@victorvlr](https://github.com/victorvlr) | Avisou da versão 6.01 do Manual de Segurança do SFN, propôs a troca dos links e a descrição do Volume II ([#3](https://github.com/vieiraes/bacentools/pull/3)) |
 
 ## 👤 Criador
 

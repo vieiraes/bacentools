@@ -58,7 +58,7 @@ test('links oficiais: documento com versão mostra quando foi conferido; convite
   await expect(page.getByTestId('convite-contribuir').getByRole('link', { name: 'mande a correção' })).toHaveAttribute('href', /CONTRIBUTING\.md#sua-primeira-contribui/);
   await page.getByTestId('convite-contribuir').getByRole('link', { name: 'Novidades' }).click();
   await expect(page).toHaveURL('/novidades/');
-  await expect(page.getByTestId('credito').first()).toContainText('Contribuição de @victorvlr');
+  await expect(page.getByTestId('contribuicoes').last()).toHaveText('Com a ajuda de @victorvlr');
 });
 
 test('links oficiais: link que caiu na última verificação aparece marcado', async ({ page }) => {

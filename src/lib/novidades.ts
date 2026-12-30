@@ -10,12 +10,21 @@ export const ROTULO_TIPO: Record<TipoNovidade, string> = {
   correcao: 'Correção',
 };
 
-/** credito: quem contribuiu pelo GitHub (issue ou pull request), com o perfil e o endereço da contribuição */
-export interface Credito { nome: string; perfil: string; contribuicao: string }
-export interface Novidade { tipo: TipoNovidade; texto: string; link?: string; credito?: Credito }
-export interface Versao { versao: string; data: string; titulo: string; itens: Novidade[] }
+/** Quem contribuiu: usuário do GitHub e número da issue ou do pull request */
+export interface Contribuicao { nome: string; numero: number }
+export interface Novidade { tipo: TipoNovidade; texto: string; link?: string }
+export interface Versao { versao: string; data: string; titulo: string; itens: Novidade[]; contribuicoes?: Contribuicao[] }
 
 export const VERSOES: Versao[] = [
+  {
+    versao: '0.3.1',
+    data: '2026-12-29',
+    titulo: 'Split payment em destaque nas mensagens do SPB',
+    itens: [
+      { tipo: 'melhoria', texto: 'Mensagens STR0008 e STR0008R2: o grupo do split payment aparece em destaque, com a regra de preenchimento.', link: '/spb/mensagens/#STR0008' },
+    ],
+    contribuicoes: [{ nome: 'pedro-joaquim244', numero: 15 }, { nome: 'RosApr', numero: 17 }],
+  },
   {
     versao: '0.3.0',
     data: '2026-12-29',
@@ -62,10 +71,11 @@ export const VERSOES: Versao[] = [
     itens: [
       { tipo: 'regras', texto: 'Link do Dicionário de Domínios do Catálogo do SFN trocado para a versão de 18/12/2026 (a anterior saiu do ar no site do BCB). Os valores dos domínios da TED não mudaram.', link: '/spb/links/' },
       { tipo: 'melhoria', texto: 'Links oficiais: cada documento com versão mostra a data em que conferimos no BCB que ela é a vigente.', link: '/links-pix/' },
-      { tipo: 'regras', texto: 'Links oficiais: descrição do Manual de Segurança do SFN, Volume II, mais precisa (certificados, origem de acesso e revogação, conferidos no documento).', link: '/spb/links/', credito: { nome: 'victorvlr', perfil: 'https://github.com/victorvlr', contribuicao: 'https://github.com/vieiraes/bacentools/pull/3' } },
+      { tipo: 'regras', texto: 'Links oficiais: descrição do Manual de Segurança do SFN, Volume II, mais precisa (certificados, origem de acesso e revogação, conferidos no documento).', link: '/spb/links/' },
       { tipo: 'melhoria', texto: 'Quem contribui pelo GitHub agora aparece com crédito nesta página.' },
       { tipo: 'melhoria', texto: 'Bancos e participantes do Pix com a cópia mais recente dos dados do BCB.' },
     ],
+    contribuicoes: [{ nome: 'victorvlr', numero: 3 }],
   },
   {
     versao: '0.2.0',
@@ -79,10 +89,11 @@ export const VERSOES: Versao[] = [
       { tipo: 'novo', texto: 'Versão do site no rodapé e esta página de novidades.' },
       { tipo: 'regras', texto: 'Catálogo de erros atualizado para a API do DICT 2.13.0: erro AccountTypeInvalid (conta-salário não pode ter chave Pix) e regra de contagem de fichas para respostas 400 e 5XX.', link: '/erros-pix/dict-400-account-type-invalid/' },
       { tipo: 'regras', texto: 'Regulamento Pix conferido com as Resoluções BCB 587, 597 e 603/2026.' },
-      { tipo: 'regras', texto: 'Links oficiais: Manual de Segurança do SFN 6.01 (volumes I e II) e API do DICT 2.13.0.', link: '/spb/links/', credito: { nome: 'victorvlr', perfil: 'https://github.com/victorvlr', contribuicao: 'https://github.com/vieiraes/bacentools/pull/3' } },
+      { tipo: 'regras', texto: 'Links oficiais: Manual de Segurança do SFN 6.01 (volumes I e II) e API do DICT 2.13.0.', link: '/spb/links/' },
       { tipo: 'regras', texto: 'SPB e TED conferidos com o BCB: mensagens, domínios, erros e grade horária do STR sem mudança (Catálogo 5.13).' },
       { tipo: 'correcao', texto: 'A página não pula mais para o lado ao abrir um menu ou uma lista de seleção.' },
     ],
+    contribuicoes: [{ nome: 'victorvlr', numero: 3 }],
   },
   {
     versao: '0.1.0',

@@ -24,10 +24,10 @@ describe('changelog (novidades)', () => {
       for (const n of v.itens) {
         expect(Object.keys(ROTULO_TIPO)).toContain(n.tipo);
         if (n.link) expect(n.link).toMatch(/^\/.*\/(#.*)?$/);
-        if (n.credito) {
-          expect(n.credito.perfil).toBe(`https://github.com/${n.credito.nome}`);
-          expect(n.credito.contribuicao).toMatch(/^https:\/\/github\.com\/vieiraes\/bacentools\/(pull|issues)\/\d+$/);
-        }
+      }
+      for (const c of v.contribuicoes ?? []) {
+        expect(c.nome).toMatch(/^[A-Za-z0-9-]+$/);
+        expect(c.numero).toBeGreaterThan(0);
       }
     }
   });

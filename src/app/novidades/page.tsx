@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import NextLink from 'next/link';
 import Box from '@mui/material/Box';
@@ -43,15 +44,18 @@ export default function Page() {
                   <Typography variant="body2" sx={{ pt: 0.25 }}>
                     {n.texto}
                     {n.link && <> <Link component={NextLink} href={n.link} aria-label={`Abrir: ${n.texto.split(/[:.]/)[0]}`}>Abrir</Link></>}
-                    {n.credito && (
-                      <Box component="span" data-testid="credito" sx={{ display: 'block', color: 'text.secondary', mt: 0.25 }}>
-                        Contribuição de <Link href={n.credito.perfil}>@{n.credito.nome}</Link> (<Link href={n.credito.contribuicao}>ver no GitHub</Link>). Obrigado!
-                      </Box>
-                    )}
                   </Typography>
                 </Box>
               ))}
             </Box>
+            {v.contribuicoes && (
+              <Typography variant="body2" color="text.secondary" data-testid="contribuicoes" sx={{ mt: 1.5 }}>
+                Com a ajuda de{' '}
+                {v.contribuicoes.map((c, k) => (
+                  <Fragment key={c.numero}>{k > 0 && ', '}<Link href={`https://github.com/vieiraes/bacentools/issues/${c.numero}`}>@{c.nome}</Link></Fragment>
+                ))}
+              </Typography>
+            )}
           </Paper>
         ))}
       </Box>
