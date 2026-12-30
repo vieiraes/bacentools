@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BASE, ERROS, FONTES } from '@/lib/pix-erros/catalogo';
 import { CENARIO_SUCESSO, DESTAQUES, cenarioDoErro, cenarioPorId } from '@/lib/pix-erros/cenarios';
 import { finalOutcome } from '@/features/fluxo/model';
@@ -94,6 +94,33 @@ describe('cenários gerados a partir dos códigos', () => {
     for (const id of DESTAQUES) expect(cenarioPorId(id), id).toBeDefined();
     for (const e of ERROS) expect(cenarioDoErro(e).steps.length, e.id).toBeGreaterThanOrEqual(2);
     expect(cenarioPorId('nao-existe')).toBeUndefined();
+  });
+
+  it('erro sem cenário próprio usa a descrição como resumo', () => {
+    const base = ERROS.find((e) => e.id === 'pacs002-AC06')!;
+    const c = cenarioDoErro({ ...base, cenario: undefined });
+    expect(c.summary).toBe(base.descricao);
+  });
+
+  it('erro do DICT sem status HTTP não escreve "undefined" na mensagem', () => {
+    const base = ERROS.find((e) => e.tipo === 'dict')!;
+    const c = cenarioDoErro({ ...base, httpStatus: undefined });
+    expect(c.steps.at(-1)?.message).toBe('HTTP');
+  });
+
+  it('admi.002 sem mensagem sem código na base usa a fonte padrão do catálogo do SPI', async () => {
+    vi.resetModules();
+    vi.doMock('@/lib/pix-erros/catalogo', async (importOriginal) => {
+      const atual = await importOriginal<typeof import('@/lib/pix-erros/catalogo')>();
+      return { ...atual, BASE: { ...atual.BASE, mensagensDeErroSemCodigo: [] } };
+    });
+    try {
+      const mod = await import('@/lib/pix-erros/cenarios');
+      expect(mod.CENARIO_ADMI002.fonteIds).toEqual(['bcb-catalogo-spi-5.13.2']);
+    } finally {
+      vi.doUnmock('@/lib/pix-erros/catalogo');
+      vi.resetModules();
+    }
   });
 });
 

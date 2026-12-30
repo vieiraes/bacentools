@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { MUDANCAS, PROGRAMADAS, RECENTES, dataBR, diasAte, proximasDatas } from '@/lib/mudancas';
 
 describe('mudanças programadas', () => {
@@ -54,5 +54,32 @@ describe('contagem de dias (calendário de Brasília)', () => {
   });
   it('formata AAAA-MM-DD como DD/MM/AAAA', () => {
     expect(dataBR('2027-07-01')).toBe('01/07/2027');
+  });
+});
+
+describe('ordenação de mudanças sem vigência', () => {
+  it('programada sem data vai para o fim; recente sem data vai para o fim (mais antiga)', async () => {
+    type Ordenavel = { vigencia?: string };
+    const comparadores: ((a: Ordenavel, b: Ordenavel) => number)[] = [];
+    const sortOriginal = Array.prototype.sort;
+    Array.prototype.sort = function (this: unknown[], compareFn?: (a: unknown, b: unknown) => number) {
+      const ehListaDeMudancas = this.length > 0 && this.every((x) => typeof x === 'object' && x !== null && 'situacao' in x);
+      if (typeof compareFn === 'function' && ehListaDeMudancas) comparadores.push(compareFn as (a: Ordenavel, b: Ordenavel) => number);
+      return sortOriginal.call(this, compareFn as never);
+    } as typeof Array.prototype.sort;
+    try {
+      vi.resetModules();
+      const mod = await import('@/lib/mudancas');
+      expect(mod.PROGRAMADAS.at(-1)?.id).toBe('split-tributario');
+      expect(mod.RECENTES.every((m) => m.vigencia)).toBe(true);
+    } finally {
+      Array.prototype.sort = sortOriginal;
+    }
+    expect(comparadores).toHaveLength(2);
+    const [ordenaProgramadas, ordenaRecentes] = comparadores;
+    expect(ordenaProgramadas({ vigencia: '2027-07-01' }, {})).toBeLessThan(0);
+    expect(ordenaProgramadas({}, { vigencia: '2027-07-01' })).toBeGreaterThan(0);
+    expect(ordenaRecentes({ vigencia: '2026-11-09' }, {})).toBeLessThan(0);
+    expect(ordenaRecentes({}, { vigencia: '2026-11-09' })).toBeGreaterThan(0);
   });
 });
