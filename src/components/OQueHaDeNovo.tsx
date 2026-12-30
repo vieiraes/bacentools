@@ -12,8 +12,8 @@ import { CANAL_WHATSAPP } from '@/lib/comunidade';
 import { dataBR } from '@/lib/mudancas';
 import { ROTULO_TIPO, VERSOES } from '@/lib/novidades';
 
-// duas de cada uma das duas últimas versões, para a lista não falar de um assunto só
-const ULTIMAS = VERSOES.slice(0, 2).flatMap((v) => v.itens.slice(0, 2).map((n) => ({ ...n, data: v.data })));
+// no máximo duas por versão, para a lista não falar de um assunto só; versão pequena é completada pelas anteriores
+const ULTIMAS = VERSOES.flatMap((v) => v.itens.slice(0, 2).map((n) => ({ ...n, data: v.data }))).slice(0, 4);
 
 /** Fim da página inicial: as últimas mudanças do site e o convite para o canal do WhatsApp (só quando houver link em lib/comunidade.ts). */
 export function OQueHaDeNovo() {
